@@ -1082,4 +1082,93 @@
       info.appendChild(areaDiv);
 
       author.appendChild(avatar);
-      author.appendChild(info
+      author.appendChild(info);
+      author.appendChild(avatar);
+      author.appendChild(info);
+
+      card.appendChild(stars);
+      card.appendChild(text);
+      card.appendChild(author);
+      track.appendChild(card);
+    }
+  })();
+
+  // ─── FAQ ───
+  (function buildFAQ() {
+    var data = [
+      { q: 'What areas do you deliver to?', a: 'We currently deliver across Kalyan West, Mumbai. WhatsApp us to check availability.' },
+      { q: 'What are your delivery hours?', a: 'We deliver between 2 PM and 9 PM, every day including Sundays.' },
+      { q: 'What is the minimum order quantity?', a: 'Minimum 20 litres (1 can). Maximum 2000 litres per order.' },
+      { q: 'Can I pay with cash?', a: 'Yes! Cash on Delivery accepted for all orders.' },
+      { q: 'How long does delivery take?', a: 'Typically 30–90 minutes depending on location. Same-day if ordered before 8 PM.' },
+      { q: 'What brands do you carry?', a: 'Aqua Water (₹70), Bailey (₹120), and Bisleri (₹200) — all 20L cans.' },
+      { q: 'Do I need an account?', a: 'No account needed! Just fill the form or WhatsApp us directly.' }
+    ];
+
+    var list = document.getElementById('faq-list');
+    if (!list) return;
+    list.textContent = '';
+
+    for (var i = 0; i < data.length; i++) {
+      var item = document.createElement('div');
+      item.className = 'faq-item';
+
+      var qEl = document.createElement('div');
+      qEl.className = 'faq-q';
+      qEl.onclick = (function(el) {
+        return function() { toggleFaq(el); };
+      })(item);
+
+      var qSpan = document.createElement('span');
+      qSpan.textContent = data[i].q;
+
+      var icon = document.createElement('span');
+      icon.className = 'faq-icon';
+      icon.textContent = '+';
+
+      qEl.appendChild(qSpan);
+      qEl.appendChild(icon);
+
+      var aEl = document.createElement('div');
+      aEl.className = 'faq-a';
+      aEl.textContent = data[i].a;
+
+      item.appendChild(qEl);
+      item.appendChild(aEl);
+      list.appendChild(item);
+    }
+  })();
+
+  function toggleFaq(item) {
+    var open = item.classList.contains('open');
+    var all = document.querySelectorAll('.faq-item.open');
+    for (var i = 0; i < all.length; i++) { all[i].classList.remove('open'); }
+    if (!open) item.classList.add('open');
+  }
+
+  // ─── ACTIVE NAV HIGHLIGHT ───
+  (function navScroll() {
+    var sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', function() {
+      var scrollY = window.scrollY + 100;
+      for (var i = 0; i < sections.length; i++) {
+        var sec = sections[i];
+        var top = sec.offsetTop;
+        var bottom = top + sec.offsetHeight;
+        var id = sec.getAttribute('id');
+        var link = document.querySelector('.nav-links a[href="#' + id + '"]');
+        if (link) {
+          link.style.color = (scrollY >= top && scrollY < bottom) ? '#fff' : 'rgba(255,255,255,0.75)';
+        }
+      }
+    });
+  })();
+
+  // ─── INIT ───
+  updateTotal();
+
+})();
+</script>
+</body>
+</html>
+
